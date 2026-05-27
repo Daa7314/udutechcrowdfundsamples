@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Computefund — Variant A: Midnight Teal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#09100d;--bg2:#0f1a14;--bg3:#152019;
+  --card:#192419;--card2:#1e2e22;
+  --p:#00c896;--p2:#00a578;--p3:rgba(0,200,150,0.1);
+  --a:#f97316;--a2:rgba(249,115,22,0.1);
+  --text:#e4f0ea;--muted:#7aaa90;--dim:#3a5a48;--border:#1e3428;
+  --warn:#fbbf24;--danger:#f87171;--info:#60a5fa;
+
+  --ff:'Syne',sans-serif;--fb:'DM Sans',sans-serif;--fm:'JetBrains Mono',monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);overflow-x:hidden}
+.app{background:var(--bg);min-height:700px;position:relative}
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 20px;height:52px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--ff);font-size:15px;font-weight:700;color:var(--text)}
+.lm{width:28px;height:28px;background:var(--p);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.lm svg{width:16px;height:16px}
+.tnav{display:flex;align-items:center;gap:3px}
+.tl{padding:5px 10px;border-radius:6px;font-size:12px;color:var(--muted);cursor:pointer;border:none;background:transparent;font-weight:600;font-family:var(--fb)}
+.tl:hover,.tl.on{background:var(--p3);color:var(--p)}
+.tr{display:flex;align-items:center;gap:8px}
+.btn{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;border:none;font-family:var(--ff)}
+.btn-p{background:var(--p);color:var(--bg)}.btn-p:hover{background:var(--p2)}
+.btn-g{background:transparent;border:1px solid var(--border);color:var(--muted);font-family:var(--fb)}.btn-g:hover{border-color:var(--p);color:var(--p)}
+.btn-sm{padding:5px 10px;font-size:11px}
+.btn-success{background:transparent;border:1px solid var(--p);color:var(--p);font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer}
+.btn-danger{background:transparent;border:1px solid var(--danger);color:var(--danger);font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer}
+.view{display:none}.view.on{display:block}
+.hero{background:var(--bg2);padding:44px 28px 32px;text-align:center;border-bottom:1px solid var(--border)}
+.eyebrow{display:inline-flex;align-items:center;gap:5px;background:var(--p3);color:var(--p);font-size:10px;font-weight:700;padding:3px 11px;border-radius:20px;border:1px solid rgba(128,128,128,0.15);margin-bottom:14px;letter-spacing:.05em;text-transform:uppercase}
+.h1{font-family:var(--ff);font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--text);line-height:1.2;max-width:500px;margin:0 auto 10px}
+.hsub{font-size:14px;color:var(--muted);line-height:1.7;max-width:420px;margin:0 auto 22px;font-weight:300}
+.hbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg3);border-bottom:1px solid var(--border)}
+.si{padding:16px;text-align:center;border-right:1px solid var(--border)}.si:last-child{border-right:none}
+.sv{font-size:20px;font-weight:800;color:var(--p);font-family:var(--ff)}
+.sl{font-size:11px;color:var(--muted);margin-top:2px}
+.sec{padding:20px}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-title{font-family:var(--ff);font-size:15px;font-weight:700;color:var(--text)}
+.fpills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.fp{padding:4px 10px;border-radius:20px;font-size:11px;border:1px solid var(--border);color:var(--muted);cursor:pointer;background:transparent;font-weight:600}
+.fp.on{background:var(--p3);border-color:var(--p);color:var(--p)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.cc{background:var(--card);border-radius:12px;border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:border-color .15s}.cc:hover{border-color:var(--p)}
+.cc-top{height:84px;background:var(--bg3);display:flex;align-items:center;justify-content:center;position:relative}
+.cc-icon{width:40px;height:40px;border-radius:10px;background:var(--p3);border:1px solid rgba(128,128,128,0.15);display:flex;align-items:center;justify-content:center}
+.cc-icon i{font-size:19px;color:var(--p)}
+.ccat{position:absolute;top:7px;right:7px;background:var(--bg2);color:var(--muted);font-size:10px;padding:2px 6px;border-radius:7px;border:1px solid var(--border)}
+.cb{padding:11px}
+.ct{font-family:var(--ff);font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;line-height:1.3}
+.cs{font-size:11px;color:var(--muted);margin-bottom:9px;line-height:1.5;font-weight:300}
+.ptrack{background:var(--bg3);border-radius:20px;height:4px;overflow:hidden;margin-bottom:5px}
+.pfill{height:100%;background:var(--p);border-radius:20px}
+.cmeta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.cpct{font-size:10px;font-weight:700;color:var(--p)}
+.cfoot{padding:7px 11px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.av{width:21px;height:21px;border-radius:50%;background:var(--p3);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--p)}
+.dleft{font-size:10px;color:var(--warn);display:flex;align-items:center;gap:3px}
+.chero{background:var(--bg2);padding:20px 22px 0;border-bottom:1px solid var(--border)}
+.bbtn{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);cursor:pointer;background:none;border:none;margin-bottom:12px;padding:0;font-weight:600;font-family:var(--fb)}.bbtn:hover{color:var(--p)}
+.ctag{display:inline-flex;align-items:center;gap:5px;background:var(--p3);color:var(--p);font-size:10px;padding:2px 9px;border-radius:20px;border:1px solid rgba(128,128,128,0.15);margin-bottom:7px;font-weight:700}
+.ch1{font-family:var(--ff);font-size:19px;font-weight:800;color:var(--text);line-height:1.3;margin-bottom:6px;max-width:500px}
+.csub{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px;max-width:500px;font-weight:300}
+.livebadge{display:inline-flex;align-items:center;gap:4px;background:rgba(34,197,94,0.1);color:#22c55e;font-size:10px;padding:2px 9px;border-radius:20px;border:1px solid rgba(34,197,94,0.2);font-weight:700}
+.ctabs{display:flex;margin-top:12px}
+.ctab{padding:8px 13px;font-size:12px;color:var(--muted);cursor:pointer;border:none;border-bottom:2px solid transparent;background:none;font-weight:600;font-family:var(--fb)}.ctab.on{color:var(--p);border-bottom-color:var(--p)}
+.cbody{display:grid;grid-template-columns:1fr 255px;gap:14px;padding:16px 22px;align-items:start}
+.cleft{display:flex;flex-direction:column;gap:11px}
+.dcard{background:var(--card);border-radius:12px;border:1px solid var(--border);padding:15px}
+.slbl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px}
+.pp{font-size:13px;color:var(--muted);line-height:1.7;font-weight:300}
+.oi{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:300}
+.och{width:16px;height:16px;border-radius:50%;background:var(--p3);border:1px solid rgba(128,128,128,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.och i{font-size:10px;color:var(--p)}
+.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:9px}
+.cst{background:var(--bg3);border-radius:7px;padding:10px}
+.csv{font-size:16px;font-weight:800;color:var(--text);font-family:var(--ff)}
+.csl{font-size:10px;color:var(--muted);margin-top:2px}.css2{font-size:10px;color:var(--p);margin-top:2px;font-weight:700}
+.fbox{background:var(--card);border-radius:12px;border:1px solid var(--border);padding:15px}
+.famt{font-size:23px;font-weight:800;color:var(--text);font-family:var(--ff)}
+.fgoal{font-size:12px;color:var(--muted);margin-bottom:11px;font-weight:300}
+.pbar{background:var(--bg3);border-radius:20px;height:6px;overflow:hidden;margin-bottom:7px}
+.pbfill{height:100%;background:var(--p);border-radius:20px}
+.ftrio{display:grid;grid-template-columns:1fr 1fr 1fr;margin-bottom:11px}
+.fti{text-align:center;padding:7px 0}.fti:not(:last-child){border-right:1px solid var(--border)}
+.ftv{font-size:13px;font-weight:800;color:var(--text);font-family:var(--ff)}.ftv.g{color:var(--p)}.ftv.w{color:var(--warn)}
+.ftl{font-size:10px;color:var(--muted);margin-top:1px}
+.bigbtn{width:100%;background:var(--p);color:var(--bg);font-size:13px;font-weight:700;border:none;border-radius:8px;padding:10px;cursor:pointer;margin-bottom:7px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--ff)}.bigbtn:hover{background:var(--p2)}
+.shr{display:flex;gap:6px}
+.shrbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--border);border-radius:7px;padding:7px;font-size:11px;color:var(--muted);cursor:pointer;background:transparent;font-weight:600;font-family:var(--fb)}.shrbtn:hover{border-color:var(--p);color:var(--p)}
+.rbox{background:var(--card);border-radius:12px;border:1px solid var(--border);overflow:hidden}
+.rhdr{padding:9px 13px;border-bottom:1px solid var(--border);font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tier{padding:10px 13px;border-bottom:1px solid var(--border);cursor:pointer}.tier:last-child{border-bottom:none}.tier:hover{background:var(--bg3)}
+.tier.feat{border-left:2px solid var(--p);padding-left:11px}
+.thr{display:flex;justify-content:space-between;margin-bottom:3px}
+.tn2{font-size:12px;font-weight:700;color:var(--text)}.ta{font-size:12px;font-weight:700;color:var(--p)}
+.td{font-size:11px;color:var(--muted);font-weight:300}.tbc{font-size:10px;color:var(--dim);margin-top:2px}
+.mini-chart{height:62px;position:relative}
+.modal-wrap{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:200;align-items:center;justify-content:center;padding:20px}.modal-wrap.open{display:flex}
+.modal{background:var(--card);border-radius:16px;border:1px solid var(--border);width:100%;max-width:420px;overflow:hidden;max-height:90vh;overflow-y:auto}
+.mhdr{padding:15px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--card)}
+.mtitle{font-family:var(--ff);font-size:14px;font-weight:700;color:var(--text)}
+.mclose{background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1}
+.step-ind{display:flex;align-items:center;margin-bottom:14px}
+.step-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:1px solid var(--border);font-family:var(--fm)}
+.step-dot.done{background:var(--p);color:var(--bg);border-color:var(--p)}.step-dot.active{background:var(--p3);color:var(--p);border-color:var(--p)}.step-dot.pending{background:var(--bg3);color:var(--muted)}
+.step-line{flex:1;height:1px;background:var(--border)}.step-line.done{background:var(--p)}
+.mbody{padding:18px}
+.tier-opts{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
+.topt{padding:10px 13px;border-radius:8px;border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:border-color .1s}
+.topt:hover,.topt.sel{border-color:var(--p)}.topt.sel{background:var(--p3)}
+.ton{font-size:12px;font-weight:700;color:var(--text)}.tod{font-size:11px;color:var(--muted);margin-top:2px;font-weight:300}
+.tav{font-size:13px;font-weight:800;color:var(--p);font-family:var(--ff)}
+.cinput{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:8px 11px;font-size:13px;color:var(--text);outline:none;margin-top:6px;font-family:var(--fb)}.cinput:focus{border-color:var(--p)}
+.gpu-note{padding:9px 11px;background:var(--p3);border-radius:8px;font-size:11px;color:var(--muted);display:flex;gap:7px;align-items:flex-start;margin-top:10px;font-weight:300}
+.gpu-note i{font-size:13px;color:var(--p);flex-shrink:0;margin-top:1px}
+.pf-label{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.pf-input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:8px 11px;font-size:12px;color:var(--text);outline:none;margin-bottom:10px;font-family:var(--fb)}.pf-input:focus{border-color:var(--p)}
+.pf-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card-row{display:flex;align-items:center;gap:8px;padding:9px 11px;background:var(--bg3);border:1px solid var(--border);border-radius:7px;margin-bottom:10px}
+.card-row input{flex:1;background:transparent;border:none;outline:none;font-size:12px;color:var(--text);font-family:var(--fb)}
+.chip{background:var(--card2);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:9px;font-weight:700;color:var(--muted)}
+.order-summary{background:var(--bg3);border-radius:8px;padding:11px 13px;margin-bottom:11px}
+.os-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;font-weight:300}
+.os-row.total{margin-bottom:0;font-weight:700;color:var(--text);padding-top:6px;border-top:1px solid var(--border)}
+.os-label{color:var(--muted)}
+.mfooter{padding:13px 18px;border-top:1px solid var(--border)}
+.paybtn{width:100%;background:var(--p);color:var(--bg);font-weight:700;font-size:13px;border:none;border-radius:8px;padding:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--ff)}.paybtn:hover{background:var(--p2)}
+.secure{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10px;color:var(--dim);margin-top:8px}
+.dbwrap{display:grid;grid-template-columns:185px 1fr;min-height:650px}
+.dbside{background:var(--bg2);border-right:1px solid var(--border);padding:13px 0}
+.db-ci{padding:0 12px 11px;margin-bottom:7px;border-bottom:1px solid var(--border)}
+.db-cn{font-family:var(--ff);font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px}
+.sb-live{display:inline-flex;align-items:center;gap:4px;background:var(--p3);color:var(--p);font-size:10px;padding:2px 8px;border-radius:10px;border:1px solid rgba(128,128,128,0.1);font-weight:700}
+.dbnav{padding:0 12px;margin-bottom:11px}
+.dbnl{font-size:10px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;padding:0 7px;margin-bottom:5px}
+.dbni{display:flex;align-items:center;gap:7px;padding:7px;border-radius:7px;font-size:12px;color:var(--muted);cursor:pointer;margin-bottom:1px;font-weight:600}.dbni:hover,.dbni.on{background:var(--p3);color:var(--p)}
+.dbni i{font-size:14px}
+.dbmain{padding:18px;background:var(--bg);display:flex;flex-direction:column;gap:13px}
+.dbtitle{font-family:var(--ff);font-size:17px;font-weight:800;color:var(--text)}
+.dbsub{font-size:12px;color:var(--muted);margin-top:2px;font-weight:300}
+.s4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sc{background:var(--card);border-radius:10px;border:1px solid var(--border);padding:12px}
+.scl{font-size:10px;color:var(--muted);margin-bottom:5px;display:flex;align-items:center;gap:4px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.scv{font-size:20px;font-weight:800;color:var(--text);font-family:var(--ff)}
+.scd{font-size:10px;color:var(--p);margin-top:3px;font-weight:600}.scd.w{color:var(--warn)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.dc{background:var(--card);border-radius:12px;border:1px solid var(--border);padding:13px}
+.dch{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.dct{font-family:var(--ff);font-size:12px;font-weight:700;color:var(--text)}.dca{font-size:11px;color:var(--p);cursor:pointer}
+.cht{height:100px;position:relative}
+.cbr{display:flex;align-items:center;gap:8px;margin-bottom:7px}.cbr:last-child{margin-bottom:0}
+.cbl{font-size:11px;color:var(--muted);width:95px;flex-shrink:0;font-weight:600}
+.cbt{flex:1;background:var(--bg3);border-radius:10px;height:5px;overflow:hidden}
+.cbf{height:100%;background:var(--p);border-radius:10px}.cbf.am{background:var(--ac)}
+.ms{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)}.ms:last-child{border-bottom:none}
+.msi{width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px}
+.msi.d{background:var(--p3);color:var(--p)}.msi.a{background:var(--a2);color:var(--ac)}.msi.p{background:var(--bg3);color:var(--dim)}
+.msn{font-size:12px;color:var(--text);font-weight:600}.mss{font-size:10px;color:var(--muted)}
+.msb{font-size:11px;font-weight:700}.msb.d{color:var(--p)}.msb.a{color:var(--ac)}.msb.p{color:var(--dim)}
+.sfull{background:var(--card);border-radius:10px;border:1px solid var(--border);padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.urlc{font-family:var(--fm);font-size:11px;color:var(--muted);background:var(--bg3);padding:5px 10px;border-radius:6px;border:1px solid var(--border)}
+.wzwrap{display:flex;gap:18px;padding:22px 18px;align-items:flex-start;background:var(--bg);min-height:640px}
+.wz-side{width:180px;flex-shrink:0}
+.wz-steps{display:flex;flex-direction:column}
+.ws{display:flex;align-items:flex-start;gap:10px;padding:8px 0;position:relative}
+.ws:not(:last-child)::after{content:'';position:absolute;left:11px;top:28px;width:1px;height:calc(100% - 6px);background:var(--border)}
+.ws.done::after{background:var(--p);opacity:.4}
+.ws-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;position:relative;z-index:1;margin-top:1px;font-family:var(--fm)}
+.ws-num.done{background:var(--p);color:var(--bg)}.ws-num.active{background:var(--p3);color:var(--p);border:1.5px solid var(--p)}.ws-num.pend{background:var(--bg3);color:var(--dim);border:1px solid var(--border)}
+.ws-label{font-size:12px;font-weight:700;color:var(--muted)}.ws-label.active{color:var(--text)}.ws-label.done{color:var(--p)}
+.ws-sub2{font-size:10px;color:var(--dim);margin-top:2px}.ws-sub2.active{color:var(--muted)}
+.wz-main{flex:1;min-width:0}
+.step-card{background:var(--card);border-radius:14px;border:1px solid var(--border);overflow:hidden;display:none}.step-card.on{display:block}
+.sc-hdr{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between}
+.sc-title{font-family:var(--ff);font-size:15px;font-weight:800;color:var(--text);margin-bottom:3px}
+.sc-desc{font-size:12px;color:var(--muted);line-height:1.5;max-width:380px;font-weight:300}
+.sc-badge{font-size:10px;font-weight:700;color:var(--muted);background:var(--bg3);padding:3px 9px;border-radius:20px;border:1px solid var(--border);flex-shrink:0;margin-top:2px;font-family:var(--fm)}
+.sc-body{padding:20px;display:flex;flex-direction:column;gap:16px}
+.sc-footer{padding:13px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.fgroup{display:flex;flex-direction:column;gap:5px}
+.fgroup label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.req{color:var(--p)}
+.fgroup input,.fgroup textarea,.fgroup select{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--text);outline:none;font-family:var(--fb);transition:border-color .15s}
+.fgroup input:focus,.fgroup textarea:focus,.fgroup select:focus{border-color:var(--p)}
+.fgroup input.err{border-color:var(--danger)}
+.fgroup textarea{resize:vertical;line-height:1.7;min-height:85px}
+.fgroup select{appearance:none;cursor:pointer}
+.fhint{font-size:11px;color:var(--dim);line-height:1.5;margin-top:2px}
+.ferr{font-size:11px;color:var(--danger);margin-top:2px;display:none}.ferr.show{display:block}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.char-count{text-align:right;font-size:10px;color:var(--dim);margin-top:2px;font-family:var(--fm)}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:7px}
+.cat-opt{padding:9px 11px;border-radius:9px;border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .15s}
+.cat-opt:hover,.cat-opt.sel{border-color:var(--p);background:var(--p3)}
+.cat-opt i{font-size:15px;color:var(--muted)}.cat-opt.sel i{color:var(--p)}
+.cat-opt span{font-size:11px;font-weight:600;color:var(--muted)}.cat-opt.sel span{color:var(--text)}
+.dur-opts{display:flex;gap:7px;flex-wrap:wrap}
+.dur-opt{padding:7px 14px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);font-family:var(--fb)}
+.dur-opt:hover,.dur-opt.sel{border-color:var(--p);background:var(--p3);color:var(--p)}
+.upload-zone{border:1.5px dashed var(--border);border-radius:10px;padding:18px;text-align:center;cursor:pointer;transition:border-color .15s}.upload-zone:hover{border-color:var(--p)}
+.upload-zone i{font-size:20px;color:var(--muted);display:block;margin-bottom:5px}
+.upload-zone span{font-size:12px;color:var(--muted)}.upload-zone strong{color:var(--p)}
+.gpu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gpu-opt{padding:11px 13px;border-radius:9px;border:1px solid var(--border);cursor:pointer;transition:all .15s}.gpu-opt:hover,.gpu-opt.sel{border-color:var(--p);background:var(--p3)}
+.gpu-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.gpu-name{font-family:var(--ff);font-size:13px;font-weight:700;color:var(--text)}.gpu-opt.sel .gpu-name{color:var(--p)}
+.gpu-price{font-size:12px;font-weight:700;color:var(--p)}.gpu-spec{font-size:10px;color:var(--muted);font-weight:300}
+.gpu-builder{background:var(--bg3);border-radius:12px;border:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:13px}
+.wtag-row{display:flex;flex-wrap:wrap;gap:6px}
+.wtag{padding:5px 10px;border-radius:20px;border:1px solid var(--border);font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;font-family:var(--fb)}
+.wtag:hover,.wtag.sel{background:var(--p3);border-color:var(--p);color:var(--p)}
+.sl-row{display:flex;flex-direction:column;gap:7px}
+.sl-lrow{display:flex;justify-content:space-between;align-items:center}
+.sl-label{font-size:12px;font-weight:700;color:var(--text)}
+.sl-val{font-family:var(--ff);font-size:14px;font-weight:800;color:var(--p)}
+input[type=range]{width:100%;accent-color:var(--p);cursor:pointer}
+.gpu-summary{background:var(--card2);border-radius:9px;border:1px solid var(--border);padding:13px}
+.gs-title{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:9px}
+.gs-grid{display:grid;grid-template-columns:1fr 1fr 1fr}
+.gs-item{text-align:center;padding:5px 0}.gs-item:not(:last-child){border-right:1px solid var(--border)}
+.gs-v{font-family:var(--ff);font-size:17px;font-weight:800;color:var(--text)}.gs-v.p{color:var(--p)}
+.gs-l{font-size:10px;color:var(--muted);margin-top:2px}
+.gpu-note2{font-size:11px;color:var(--muted);line-height:1.6;display:flex;gap:7px;margin-top:9px;padding-top:9px;border-top:1px solid var(--border);font-weight:300}
+.gpu-note2 i{font-size:13px;color:var(--p);flex-shrink:0;margin-top:1px}
+.vbanner{padding:9px 13px;border-radius:8px;font-size:12px;display:flex;align-items:center;gap:7px}
+.vb-warn{background:var(--a2);color:var(--ac)}.vb-ok{background:var(--p3);color:var(--p)}
+.tier-builder{display:flex;flex-direction:column;gap:8px}
+.tb-tier{background:var(--bg3);border-radius:8px;border:1px solid var(--border);padding:11px}
+.tb-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.tb-name{font-family:var(--ff);font-size:12px;font-weight:700;color:var(--text)}
+.tb-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;padding:0;font-family:var(--fb)}.tb-del:hover{color:var(--danger)}
+.tb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tb-field label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:3px}
+.tb-field input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:7px 9px;font-size:12px;color:var(--text);outline:none;font-family:var(--fb)}.tb-field input:focus{border-color:var(--p)}
+.add-tier-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:8px;border:1.5px dashed var(--border);color:var(--muted);cursor:pointer;background:transparent;font-size:12px;font-weight:700;width:100%;font-family:var(--fb)}.add-tier-btn:hover{border-color:var(--p);color:var(--p)}
+.review-box{background:var(--p3);border:1px solid rgba(128,128,128,0.1);border-radius:10px;padding:13px}
+.rb-title{font-family:var(--ff);font-size:12px;font-weight:700;color:var(--p);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.rb-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid rgba(128,128,128,0.08)}.rb-row:last-child{border-bottom:none}
+.rb-label{color:var(--muted);font-weight:300}.rb-val{color:var(--text);font-weight:700}
+.psteps{display:flex;gap:4px}
+.ps{width:20px;height:3px;border-radius:2px;background:var(--border)}.ps.done{background:var(--p)}.ps.active{background:var(--p);opacity:.6}
+.admin-wrap{display:grid;grid-template-columns:195px 1fr;min-height:650px}
+.admin-main{padding:20px;background:var(--bg);display:flex;flex-direction:column;gap:14px}
+.admin-tag{display:inline-flex;align-items:center;gap:5px;background:var(--a2);color:var(--ac);font-size:10px;font-weight:700;padding:2px 10px;border-radius:10px;border:1px solid rgba(128,128,128,0.1);text-transform:uppercase;letter-spacing:.04em}
+.tbl-wrap{background:var(--card);border-radius:12px;border:1px solid var(--border);overflow:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:460px}
+.tbl th{padding:8px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border);background:var(--bg3)}
+.tbl td{padding:10px 12px;color:var(--muted);border-bottom:1px solid var(--border)}.tbl tr:last-child td{border-bottom:none}.tbl tr:hover td{background:var(--bg3)}.tbl td:first-child{color:var(--text);font-weight:700}
+.sbadge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px}
+.sb-r{background:rgba(251,191,36,0.12);color:var(--warn);border:1px solid rgba(251,191,36,0.2)}
+.sb-l{background:var(--p3);color:var(--p);border:1px solid rgba(128,128,128,0.1)}
+.sb-x{background:rgba(248,113,113,0.12);color:var(--danger);border:1px solid rgba(248,113,113,0.2)}
+.rp{background:var(--card);border-radius:12px;border:1px solid var(--border);overflow:hidden}
+.rp-hdr{background:var(--bg3);padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.rp-title{font-family:var(--ff);font-size:13px;font-weight:700;color:var(--text)}
+.rp-body{padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.rf-label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.rf-val{font-size:13px;color:var(--text);font-weight:600}.rf-val.m{color:var(--muted);font-weight:300;font-size:12px;line-height:1.6}
+.score-box{background:var(--bg3);border-radius:8px;padding:10px}
+.score-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:11px}.score-row:last-child{margin-bottom:0}
+.score-label{color:var(--muted);font-weight:300}
+.score-bar{flex:1;margin:0 8px;background:var(--bg2);border-radius:10px;height:4px;overflow:hidden}
+.score-fill{height:100%;border-radius:10px;background:var(--p)}
+.score-val{color:var(--text);font-weight:700;min-width:20px;text-align:right}
+.rp-actions{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center}
+.ta-field{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:8px 11px;font-size:11px;color:var(--text);resize:none;outline:none;font-family:var(--fb);grid-column:1/-1;margin-top:7px}.ta-field:focus{border-color:var(--p)}
+@media(max-width:600px){
+  .cbody,.dbwrap,.admin-wrap{grid-template-columns:1fr;display:block}
+  .dbside{display:none}
+  .s4,.g2,.c3,.frow,.tb-row{grid-template-columns:1fr 1fr}
+  .wzwrap{flex-direction:column}
+  .wz-side{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="app" id="root">
+  <nav class="topbar">
+    <div class="logo">
+      <div class="lm"><svg viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1.5" fill="var(--bg)"/><rect x="10" y="2" width="6" height="6" rx="1.5" fill="var(--bg)" opacity=".5"/><rect x="2" y="10" width="6" height="6" rx="1.5" fill="var(--bg)" opacity=".5"/><rect x="10" y="10" width="6" height="6" rx="1.5" fill="var(--bg)"/></svg></div>
+      Computefund
+    </div>
+    <div class="tnav">
+      <button class="tl on" id="nl-home" onclick="go('home')">Home</button>
+      <button class="tl" id="nl-campaign" onclick="go('campaign')">Campaign</button>
+      <button class="tl" id="nl-dashboard" onclick="go('dashboard')">Dashboard</button>
+      <button class="tl" id="nl-wizard" onclick="go('wizard')">Create</button>
+      <button class="tl" id="nl-admin" onclick="go('admin')">Admin</button>
+    </div>
+    <div class="tr">
+      <a href="index.html" style="font-size:11px;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:5px 10px;border-radius:6px;font-weight:600;font-family:var(--fb)">&#8592; All variants</a>
+      <button class="btn btn-p btn-sm">Sign in</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div class="view on" id="v-home">
+    <div class="hero">
+      <div class="eyebrow"><i class="ti ti-cpu" style="font-size:10px"></i>AI compute crowdfunding</div>
+      <h1 class="h1">Fund the models that will change the world</h1>
+      <p class="hsub">Back AI startups building real things. Your contribution converts directly into GPU compute.</p>
+      <div class="hbtns">
+        <button class="btn btn-p" onclick="go('campaign')"><i class="ti ti-rocket" style="font-size:13px;margin-right:4px"></i>Explore campaigns</button>
+        <button class="btn btn-g" onclick="go('wizard')">Launch your campaign</button>
+      </div>
+    </div>
+    <div class="strip">
+      <div class="si"><div class="sv">$2.4M</div><div class="sl">Total compute funded</div></div>
+      <div class="si"><div class="sv">148</div><div class="sl">Live campaigns</div></div>
+      <div class="si"><div class="sv">6,200+</div><div class="sl">Community supporters</div></div>
+    </div>
+    <div class="sec">
+      <div class="sec-hdr"><span class="sec-title">Live campaigns</span><button class="btn btn-g btn-sm">View all</button></div>
+      <div class="fpills"><span class="fp on">All</span><span class="fp">Healthcare AI</span><span class="fp">NLP / LLMs</span><span class="fp">Computer vision</span><span class="fp">Climate</span><span class="fp">Robotics</span></div>
+      <div class="cgrid">
+        <div class="cc" onclick="go('campaign')">
+          <div class="cc-top"><div class="cc-icon"><i class="ti ti-microscope"></i></div><span class="ccat">Healthcare AI</span></div>
+          <div class="cb"><div class="ct">MedVision AI — pathology detection at the edge</div><div class="cs">Detecting 12 cancer biomarkers on a $200 device. No cloud needed.</div><div class="ptrack"><div class="pfill" style="width:68%"></div></div><div class="cmeta"><span class="cpct">68% funded</span><span>$5,216</span></div></div>
+          <div class="cfoot"><div style="display:flex;align-items:center;gap:5px"><div class="av">SB</div><span style="font-size:10px;color:var(--muted)">Sophia Banda</span></div><div class="dleft"><i class="ti ti-clock" style="font-size:11px"></i>14 days</div></div>
+        </div>
+        <div class="cc">
+          <div class="cc-top"><div class="cc-icon" style="background:var(--a2)"><i class="ti ti-message-language" style="color:var(--ac)"></i></div><span class="ccat">NLP / LLMs</span></div>
+          <div class="cb"><div class="ct">Yoruba-GPT — open LLM for West Africa</div><div class="cs">Training a 7B param model on Yoruba, Igbo and Hausa corpora.</div><div class="ptrack"><div class="pfill" style="width:42%;background:var(--ac)"></div></div><div class="cmeta"><span class="cpct" style="color:var(--ac)">42% funded</span><span>$3,108</span></div></div>
+          <div class="cfoot"><div style="display:flex;align-items:center;gap:5px"><div class="av" style="color:var(--ac);background:var(--a2)">TO</div><span style="font-size:10px;color:var(--muted)">Tunde Okafor</span></div><div class="dleft"><i class="ti ti-clock" style="font-size:11px"></i>21 days</div></div>
+        </div>
+        <div class="cc">
+          <div class="cc-top"><div class="cc-icon" style="background:rgba(96,165,250,0.1)"><i class="ti ti-cloud-storm" style="color:var(--info)"></i></div><span class="ccat">Climate</span></div>
+          <div class="cb"><div class="ct">SahelSense — drought prediction AI</div><div class="cs">Satellite + soil sensor fusion predicting drought 6 weeks ahead.</div><div class="ptrack"><div class="pfill" style="width:91%;background:var(--info)"></div></div><div class="cmeta"><span class="cpct" style="color:var(--info)">91% funded</span><span>$7,280</span></div></div>
+          <div class="cfoot"><div style="display:flex;align-items:center;gap:5px"><div class="av" style="color:var(--info);background:rgba(96,165,250,0.1)">AF</div><span style="font-size:10px;color:var(--muted)">Amara Fofana</span></div><div class="dleft" style="color:var(--danger)"><i class="ti ti-clock" style="font-size:11px"></i>3 days</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMPAIGN -->
+  <div class="view" id="v-campaign">
+    <div class="chero">
+      <button class="bbtn" onclick="go('home')"><i class="ti ti-arrow-left" style="font-size:12px"></i>All campaigns</button>
+      <div class="ctag"><i class="ti ti-cpu" style="font-size:10px"></i>Healthcare AI</div>
+      <h1 class="ch1">MedVision AI — real-time pathology detection at the edge</h1>
+      <p class="csub">Training a lightweight model to detect 12 cancer biomarkers from low-cost microscopy hardware. 480 H100 GPU-hours is our only bottleneck.</p>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px"><div class="av" style="width:28px;height:28px;font-size:11px">SB</div><div><div style="font-family:var(--ff);font-size:12px;font-weight:700;color:var(--text)">Sophia Banda</div><div style="font-size:10px;color:var(--muted)">Founder, MedVision AI</div></div></div>
+        <div class="livebadge"><span style="width:5px;height:5px;border-radius:50%;background:#22c55e;display:inline-block"></span>Live</div>
+      </div>
+      <div class="ctabs"><button class="ctab on">Pitch</button><button class="ctab">Compute</button><button class="ctab">Updates</button></div>
+    </div>
+    <div class="cbody">
+      <div class="cleft">
+        <div class="dcard">
+          <div class="slbl">The pitch</div>
+          <p class="pp">Pathology labs in sub-Saharan Africa process 3x more slides per technician than anywhere in the world with 40% fewer resources. MedVision AI runs on a $200 microscope attachment — no cloud required. Validated on 8,000 annotated slides, we need 480 H100 GPU-hours to finish training.</p>
+          <div style="margin-top:11px">
+            <div class="oi"><div class="och"><i class="ti ti-check"></i></div><span>Model trained and benchmarked — target 91% sensitivity vs PathAI baseline</span></div>
+            <div class="oi"><div class="och"><i class="ti ti-check"></i></div><span>Open weights released under CC-BY-NC for research</span></div>
+            <div class="oi"><div class="och"><i class="ti ti-check"></i></div><span>Pilot deployment in 3 partner clinics — Nairobi and Lagos</span></div>
+          </div>
+        </div>
+        <div class="dcard">
+          <div class="slbl">Compute requirement</div>
+          <div class="c3">
+            <div class="cst"><div class="csv">480</div><div class="csl">H100 GPU-hours</div><div class="css2">Full allocation</div></div>
+            <div class="cst"><div class="csv">326</div><div class="csl">Hours funded</div><div class="css2">68% covered</div></div>
+            <div class="cst"><div class="csv">154</div><div class="csl">Hours remaining</div><div class="css2" style="color:var(--ac)">~$2,464 to go</div></div>
+          </div>
+        </div>
+        <div class="dcard">
+          <div class="slbl">Updates</div>
+          <div style="padding:8px 0;border-bottom:1px solid var(--border)"><div style="font-size:10px;color:var(--dim);margin-bottom:3px">May 19, 2026</div><div style="font-family:var(--ff);font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px">Training run #3 — new accuracy record</div><div style="font-size:11px;color:var(--muted);line-height:1.5;font-weight:300">Hit 88.4% sensitivity on validation set, up from 83.1%.</div></div>
+          <div style="padding:8px 0"><div style="font-size:10px;color:var(--dim);margin-bottom:3px">May 7, 2026</div><div style="font-family:var(--ff);font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px">Nairobi pilot confirmed</div><div style="font-size:11px;color:var(--muted);line-height:1.5;font-weight:300">Kenyatta National Hospital and Aga Khan Mombasa signed on.</div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px">
+        <div class="fbox">
+          <div class="famt">$5,216</div>
+          <div class="fgoal">raised of <strong style="color:var(--text)">$7,680</strong> goal</div>
+          <div class="pbar"><div class="pbfill" style="width:68%"></div></div>
+          <div class="ftrio">
+            <div class="fti"><div class="ftv g">68%</div><div class="ftl">funded</div></div>
+            <div class="fti"><div class="ftv">84</div><div class="ftl">backers</div></div>
+            <div class="fti"><div class="ftv w">14</div><div class="ftl">days left</div></div>
+          </div>
+          <div class="mini-chart"><canvas id="mc" width="230" height="62"></canvas></div>
+          <button class="bigbtn" onclick="openModal()"><i class="ti ti-bolt" style="font-size:13px"></i>Back this project</button>
+          <div class="shr"><button class="shrbtn"><i class="ti ti-copy" style="font-size:12px"></i>Copy</button><button class="shrbtn"><i class="ti ti-share" style="font-size:12px"></i>Share</button></div>
+        </div>
+        <div class="rbox">
+          <div class="rhdr">Support tiers</div>
+          <div class="tier"><div class="thr"><span class="tn2">Supporter</span><span class="ta">$25+</span></div><div class="td">Name in model card</div><div class="tbc">51 backers</div></div>
+          <div class="tier feat"><div style="font-size:10px;color:var(--p);font-weight:700;margin-bottom:3px">Most popular</div><div class="thr"><span class="tn2">Believer</span><span class="ta">$100+</span></div><div class="td">Early API access + credits</div><div class="tbc">28 backers</div></div>
+          <div class="tier"><div class="thr"><span class="tn2">Champion</span><span class="ta">$500+</span></div><div class="td">Co-investigator credit + all above</div><div class="tbc">5 backers</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="view" id="v-dashboard">
+    <div class="dbwrap">
+      <div class="dbside">
+        <div class="db-ci"><div class="db-cn">MedVision AI</div><span class="sb-live"><span style="width:4px;height:4px;border-radius:50%;background:var(--p);display:inline-block"></span>Live</span></div>
+        <div class="dbnav"><div class="dbnl">Campaign</div><div class="dbni on"><i class="ti ti-layout-dashboard"></i>Overview</div><div class="dbni"><i class="ti ti-chart-bar"></i>Analytics</div><div class="dbni"><i class="ti ti-users"></i>Supporters</div><div class="dbni"><i class="ti ti-megaphone"></i>Updates</div></div>
+        <div class="dbnav"><div class="dbnl">Compute</div><div class="dbni"><i class="ti ti-cpu"></i>Allocation</div><div class="dbni"><i class="ti ti-activity"></i>Usage logs</div></div>
+        <div class="dbnav"><div class="dbnl">Settings</div><div class="dbni"><i class="ti ti-edit"></i>Edit campaign</div><div class="dbni" onclick="go('wizard')"><i class="ti ti-plus"></i>New campaign</div></div>
+      </div>
+      <div class="dbmain">
+        <div><div class="dbtitle">Campaign overview</div><div class="dbsub">MedVision AI &middot; 14 days remaining &middot; <span style="color:var(--p)">Live</span></div></div>
+        <div class="s4">
+          <div class="sc"><div class="scl"><i class="ti ti-currency-dollar"></i>Raised</div><div class="scv">$5,216</div><div class="scd">+$340 today</div></div>
+          <div class="sc"><div class="scl"><i class="ti ti-target"></i>Funded</div><div class="scv" style="color:var(--p)">68%</div><div class="scd" style="color:var(--muted)">$2,464 left</div></div>
+          <div class="sc"><div class="scl"><i class="ti ti-users"></i>Supporters</div><div class="scv">84</div><div class="scd">+6 this week</div></div>
+          <div class="sc"><div class="scl"><i class="ti ti-cpu"></i>GPU-hrs</div><div class="scv">326</div><div class="scd w">154 remaining</div></div>
+        </div>
+        <div class="g2">
+          <div class="dc"><div class="dch"><span class="dct">Funding momentum</span><span class="dca">Full view</span></div><div class="cht"><canvas id="dbc" width="100%" height="100"></canvas></div></div>
+          <div class="dc">
+            <div class="dch"><span class="dct">Compute allocation</span></div>
+            <div class="cbr"><span class="cbl">Training (main)</span><div class="cbt"><div class="cbf" style="width:75%"></div></div><span style="font-size:11px;color:var(--muted);min-width:60px;text-align:right;flex-shrink:0">240/320 hrs</span></div>
+            <div class="cbr"><span class="cbl">Ablations</span><div class="cbt"><div class="cbf am" style="width:56%"></div></div><span style="font-size:11px;color:var(--muted);min-width:60px;text-align:right;flex-shrink:0">54/96 hrs</span></div>
+            <div class="cbr"><span class="cbl">Evaluation</span><div class="cbt"><div class="cbf" style="width:31%"></div></div><span style="font-size:11px;color:var(--muted);min-width:60px;text-align:right;flex-shrink:0">10/32 hrs</span></div>
+            <div class="cbr"><span class="cbl">Inference</span><div class="cbt"><div class="cbf" style="width:0%"></div></div><span style="font-size:11px;color:var(--dim);min-width:60px;text-align:right;flex-shrink:0">locked</span></div>
+            <div style="margin-top:8px;padding:7px 9px;background:var(--a2);border-radius:7px;font-size:10px;color:var(--ac);display:flex;gap:5px;font-weight:600"><i class="ti ti-alert-triangle" style="font-size:12px;flex-shrink:0"></i>Inference unlocks at 80% funded</div>
+          </div>
+        </div>
+        <div class="dc">
+          <div class="dch"><span class="dct">Milestones</span></div>
+          <div class="ms"><div class="msi d"><i class="ti ti-check"></i></div><div style="flex:1"><div class="msn">Campaign approved</div><div class="mss">May 3, 2026</div></div><span class="msb d">Done</span></div>
+          <div class="ms"><div class="msi d"><i class="ti ti-check"></i></div><div style="flex:1"><div class="msn">First compute block provisioned</div><div class="mss">320 hrs at 30% funded</div></div><span class="msb d">Done</span></div>
+          <div class="ms"><div class="msi a"><i class="ti ti-loader"></i></div><div style="flex:1"><div class="msn">Inference block unlocked</div><div class="mss">Triggers at 80% funded</div></div><span class="msb a">68%/80%</span></div>
+          <div class="ms"><div class="msi p"><i class="ti ti-clock"></i></div><div style="flex:1"><div class="msn">Campaign closes &amp; funds settled</div><div class="mss">June 9, 2026</div></div><span class="msb p">Pending</span></div>
+        </div>
+        <div class="sfull"><div><div style="font-family:var(--ff);font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px">Share your campaign</div><div class="urlc">computefund.io/c/medvision-ai</div></div><div style="display:flex;gap:8px"><button class="btn btn-g btn-sm"><i class="ti ti-copy" style="font-size:11px;margin-right:3px"></i>Copy</button><button class="btn btn-p btn-sm"><i class="ti ti-share" style="font-size:11px;margin-right:3px"></i>Share</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WIZARD -->
+  <div class="view" id="v-wizard">
+    <div class="wzwrap">
+      <div class="wz-side">
+        <div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:13px">Campaign setup</div>
+        <div class="wz-steps">
+          <div class="ws" id="ws1"><div class="ws-num active" id="wsn1">1</div><div><div class="ws-label active" id="wsl1">Basics</div><div class="ws-sub2 active" id="wss1">Name, pitch, category</div></div></div>
+          <div class="ws" id="ws2"><div class="ws-num pend" id="wsn2">2</div><div><div class="ws-label" id="wsl2">Compute needs</div><div class="ws-sub2" id="wss2">GPU type, hours, goal</div></div></div>
+          <div class="ws" id="ws3"><div class="ws-num pend" id="wsn3">3</div><div><div class="ws-label" id="wsl3">Support tiers</div><div class="ws-sub2" id="wss3">Rewards for backers</div></div></div>
+          <div class="ws"><div class="ws-num pend">4</div><div><div class="ws-label">Review &amp; submit</div><div class="ws-sub2">Final check</div></div></div>
+        </div>
+        <div style="margin-top:16px;padding:11px;background:var(--p3);border-radius:10px;border:1px solid rgba(128,128,128,0.1)">
+          <div style="font-size:10px;font-weight:700;color:var(--p);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;display:flex;align-items:center;gap:5px"><i class="ti ti-bulb" style="font-size:12px"></i>Tip</div>
+          <div id="tip-text" style="font-size:11px;color:var(--muted);line-height:1.6;font-weight:300">Strong pitches are specific about outcomes and timelines — vague pitches are the #1 reason for rejection.</div>
+        </div>
+      </div>
+      <div class="wz-main">
+        <!-- STEP 1 -->
+        <div class="step-card on" id="sc1">
+          <div class="sc-hdr"><div><div class="sc-title">Campaign basics</div><div class="sc-desc">Tell the world what you're building, why it matters, and what you'll deliver.</div></div><span class="sc-badge">Step 1 of 4</span></div>
+          <div class="sc-body">
+            <div class="fgroup"><label>Campaign name <span class="req">*</span></label><input type="text" id="f-name" placeholder="e.g. MedVision AI — pathology detection at the edge" maxlength="80" oninput="cc('f-name','cc-name',80);vName()"><div class="char-count"><span id="cc-name">0</span>/80</div><div class="ferr" id="err-name">Campaign name is required</div></div>
+            <div class="fgroup"><label>One-line description <span class="req">*</span></label><input type="text" id="f-tagline" placeholder="e.g. Training a cancer detection model that runs on a $200 device" maxlength="120" oninput="cc('f-tagline','cc-tagline',120)"><div class="char-count"><span id="cc-tagline">0</span>/120</div></div>
+            <div class="fgroup"><label>Category <span class="req">*</span></label>
+              <div class="cat-grid">
+                <div class="cat-opt" onclick="pickCat(this,'Healthcare AI')"><i class="ti ti-stethoscope"></i><span>Healthcare AI</span></div>
+                <div class="cat-opt" onclick="pickCat(this,'NLP / LLMs')"><i class="ti ti-message-language"></i><span>NLP / LLMs</span></div>
+                <div class="cat-opt" onclick="pickCat(this,'Computer vision')"><i class="ti ti-eye"></i><span>Computer vision</span></div>
+                <div class="cat-opt" onclick="pickCat(this,'Climate AI')"><i class="ti ti-cloud-storm"></i><span>Climate AI</span></div>
+                <div class="cat-opt" onclick="pickCat(this,'Robotics')"><i class="ti ti-robot"></i><span>Robotics</span></div>
+                <div class="cat-opt" onclick="pickCat(this,'AgriTech')"><i class="ti ti-plant"></i><span>AgriTech</span></div>
+                <div class="cat-opt" onclick="pickCat(this,'Finance AI')"><i class="ti ti-chart-line"></i><span>Finance AI</span></div>
+                <div class="cat-opt" onclick="pickCat(this,'Other')"><i class="ti ti-dots"></i><span>Other</span></div>
+              </div>
+              <div class="ferr" id="err-cat">Please select a category</div>
+            </div>
+            <div class="fgroup"><label>Full pitch <span class="req">*</span></label><textarea id="f-pitch" placeholder="Describe the problem, your approach, and why compute is the bottleneck. Be specific." rows="5" maxlength="1500" oninput="cc('f-pitch','cc-pitch',1500)"></textarea><div class="char-count"><span id="cc-pitch">0</span>/1500</div></div>
+            <div class="fgroup"><label>Expected outcomes <span class="req">*</span></label><textarea id="f-outcomes" placeholder="List 2–4 concrete, measurable deliverables." rows="3" maxlength="600" oninput="cc('f-outcomes','cc-outcomes',600)"></textarea><div class="char-count"><span id="cc-outcomes">0</span>/600</div></div>
+            <div class="fgroup"><label>Campaign duration</label><div class="dur-opts"><div class="dur-opt" onclick="pickDur(this,14)">14 days</div><div class="dur-opt" onclick="pickDur(this,21)">21 days</div><div class="dur-opt sel" onclick="pickDur(this,30)">30 days</div><div class="dur-opt" onclick="pickDur(this,45)">45 days</div><div class="dur-opt" onclick="pickDur(this,60)">60 days</div></div><div class="fhint">30 days is the sweet spot — shorter campaigns convert better.</div></div>
+            <div class="fgroup"><label>Cover image</label><div class="upload-zone" onclick="fakeUpload(this)"><i class="ti ti-photo-up"></i><span>Drop an image here or <strong>click to upload</strong></span><div style="font-size:10px;color:var(--dim);margin-top:4px">PNG or JPG &middot; min 1200x630px</div></div></div>
+            <div class="frow"><div class="fgroup"><label>Founder name</label><input type="text" placeholder="e.g. Sophia Banda"></div><div class="fgroup"><label>Organisation</label><input type="text" placeholder="e.g. MedVision AI Ltd"></div></div>
+            <div class="fgroup"><label>Website or GitHub</label><input type="url" placeholder="https://..."></div>
+          </div>
+          <div class="sc-footer"><div style="font-size:11px;color:var(--dim)">* Required</div><div class="psteps"><div class="ps active"></div><div class="ps"></div><div class="ps"></div><div class="ps"></div></div><button class="btn btn-p" onclick="goStep(2)">Next — Compute needs <i class="ti ti-arrow-right" style="font-size:12px;margin-left:3px"></i></button></div>
+        </div>
+        <!-- STEP 2 -->
+        <div class="step-card" id="sc2">
+          <div class="sc-hdr"><div><div class="sc-title">Compute needs</div><div class="sc-desc">Define the GPU infrastructure required. Sets your funding goal and gets provisioned on approval.</div></div><span class="sc-badge">Step 2 of 4</span></div>
+          <div class="sc-body">
+            <div class="fgroup"><label>GPU type <span class="req">*</span></label>
+              <div class="gpu-grid">
+                <div class="gpu-opt sel" onclick="pickGpu(this,'H100',16)"><div class="gpu-hdr"><span class="gpu-name">H100 SXM5</span><span class="gpu-price">$16/hr</span></div><div class="gpu-spec">80GB HBM3 &middot; Best for large training runs</div></div>
+                <div class="gpu-opt" onclick="pickGpu(this,'A100',10)"><div class="gpu-hdr"><span class="gpu-name">A100 SXM4</span><span class="gpu-price">$10/hr</span></div><div class="gpu-spec">40GB HBM2e &middot; Mid-size training &amp; fine-tuning</div></div>
+                <div class="gpu-opt" onclick="pickGpu(this,'RTX 4090',2.5)"><div class="gpu-hdr"><span class="gpu-name">RTX 4090</span><span class="gpu-price">$2.50/hr</span></div><div class="gpu-spec">24GB GDDR6X &middot; Inference &amp; small training</div></div>
+                <div class="gpu-opt" onclick="pickGpu(this,'H200',22)"><div class="gpu-hdr"><span class="gpu-name">H200 SXM5</span><span class="gpu-price">$22/hr</span></div><div class="gpu-spec">141GB HBM3e &middot; Frontier model training</div></div>
+              </div>
+            </div>
+            <div class="gpu-builder">
+              <div class="fgroup"><label>Workload type</label>
+                <div class="wtag-row">
+                  <div class="wtag sel" onclick="this.classList.toggle('sel')">Model training</div>
+                  <div class="wtag" onclick="this.classList.toggle('sel')">Fine-tuning</div>
+                  <div class="wtag sel" onclick="this.classList.toggle('sel')">Ablation studies</div>
+                  <div class="wtag" onclick="this.classList.toggle('sel')">Hyperparameter search</div>
+                  <div class="wtag sel" onclick="this.classList.toggle('sel')">Evaluation runs</div>
+                  <div class="wtag" onclick="this.classList.toggle('sel')">Inference testing</div>
+                  <div class="wtag" onclick="this.classList.toggle('sel')">Data preprocessing</div>
+                </div>
+              </div>
+              <div class="sl-row"><div class="sl-lrow"><span class="sl-label">Total GPU-hours required</span><span class="sl-val" id="hrs-val">480 hrs</span></div><input type="range" id="hrs-slider" min="10" max="2000" step="10" value="480" oninput="updateCalc()"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim)"><span>10 hrs</span><span>2,000 hrs</span></div></div>
+              <div class="sl-row"><div class="sl-lrow"><span class="sl-label">Number of GPUs (parallel)</span><span class="sl-val" id="gpu-count-val">8 GPUs</span></div><input type="range" id="gpu-count" min="1" max="64" step="1" value="8" oninput="updateCalc()"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim)"><span>1</span><span>64</span></div></div>
+              <div class="gpu-summary">
+                <div class="gs-title">Funding goal — auto-calculated</div>
+                <div class="gs-grid">
+                  <div class="gs-item"><div class="gs-v" id="gs-hrs">480 hrs</div><div class="gs-l">GPU-hours</div></div>
+                  <div class="gs-item"><div class="gs-v" id="gs-days">2.5 days</div><div class="gs-l">Wall-clock</div></div>
+                  <div class="gs-item"><div class="gs-v p" id="gs-cost">$7,680</div><div class="gs-l">Funding goal</div></div>
+                </div>
+                <div class="gpu-note2"><i class="ti ti-info-circle"></i><span>Goal at <strong id="rate-disp" style="color:var(--p)">$16/hr</strong> for <strong id="gpu-type-disp" style="color:var(--p)">H100 SXM5</strong>. Funds convert to provisioned GPU-hours at approval — zero overhead.</span></div>
+              </div>
+            </div>
+            <div class="fgroup"><label>Technical justification <span class="req">*</span></label><textarea id="f-just" placeholder="Explain why you need this many GPU-hours. Include model size, dataset size, and expected training iterations." rows="4" maxlength="800" oninput="cc('f-just','cc-just',800)"></textarea><div class="char-count"><span id="cc-just">0</span>/800</div><div class="fhint">Admins read this carefully. Vague justification is the #1 reason for rejection.</div></div>
+            <div class="frow">
+              <div class="fgroup"><label>Model architecture</label><select><option value="">Select...</option><option>Transformer (custom)</option><option>ViT / Vision Transformer</option><option>CNN-based</option><option>Diffusion model</option><option>RLHF / PPO</option><option>Graph neural network</option><option>Other / hybrid</option></select></div>
+              <div class="fgroup"><label>Dataset size</label><select><option value="">Select...</option><option>&lt; 1GB</option><option>1 – 10GB</option><option>10 – 100GB</option><option>100GB – 1TB</option><option>&gt; 1TB</option></select></div>
+            </div>
+            <div id="calc-banner" class="vbanner vb-ok" style="display:none"><i class="ti ti-check" style="font-size:14px;flex-shrink:0"></i><span id="calc-msg">Compute goal looks reasonable for your workload.</span></div>
+          </div>
+          <div class="sc-footer"><button class="btn btn-g" onclick="goStep(1)"><i class="ti ti-arrow-left" style="font-size:12px;margin-right:3px"></i>Back</button><div class="psteps"><div class="ps done"></div><div class="ps active"></div><div class="ps"></div><div class="ps"></div></div><button class="btn btn-p" onclick="goStep(3)">Next — Support tiers <i class="ti ti-arrow-right" style="font-size:12px;margin-left:3px"></i></button></div>
+        </div>
+        <!-- STEP 3 -->
+        <div class="step-card" id="sc3">
+          <div class="sc-hdr"><div><div class="sc-title">Support tiers</div><div class="sc-desc">Define what backers receive. 3 tiers is the sweet spot.</div></div><span class="sc-badge">Step 3 of 4</span></div>
+          <div class="sc-body">
+            <div class="tier-builder" id="tier-builder">
+              <div class="tb-tier"><div class="tb-hdr"><span class="tb-name">Tier 1 — Supporter</span><button class="tb-del" onclick="this.closest('.tb-tier').remove()"><i class="ti ti-trash" style="font-size:13px"></i></button></div><div class="tb-row"><div class="tb-field"><label>Tier name</label><input type="text" value="Supporter"></div><div class="tb-field"><label>Min pledge</label><input type="text" value="$25"></div></div><div class="tb-field" style="margin-top:8px"><label>What backers receive</label><input type="text" value="Name in the model card acknowledgements"></div></div>
+              <div class="tb-tier"><div class="tb-hdr"><span class="tb-name">Tier 2 — Believer</span><button class="tb-del" onclick="this.closest('.tb-tier').remove()"><i class="ti ti-trash" style="font-size:13px"></i></button></div><div class="tb-row"><div class="tb-field"><label>Tier name</label><input type="text" value="Believer"></div><div class="tb-field"><label>Min pledge</label><input type="text" value="$100"></div></div><div class="tb-field" style="margin-top:8px"><label>What backers receive</label><input type="text" value="Early API access + name in credits"></div></div>
+              <div class="tb-tier"><div class="tb-hdr"><span class="tb-name">Tier 3 — Champion</span><button class="tb-del" onclick="this.closest('.tb-tier').remove()"><i class="ti ti-trash" style="font-size:13px"></i></button></div><div class="tb-row"><div class="tb-field"><label>Tier name</label><input type="text" value="Champion"></div><div class="tb-field"><label>Min pledge</label><input type="text" value="$500"></div></div><div class="tb-field" style="margin-top:8px"><label>What backers receive</label><input type="text" value="Co-investigator credit on research paper + all above"></div></div>
+            </div>
+            <button class="add-tier-btn" onclick="addTier()"><i class="ti ti-plus" style="font-size:13px"></i>Add another tier</button>
+          </div>
+          <div class="sc-footer"><button class="btn btn-g" onclick="goStep(2)"><i class="ti ti-arrow-left" style="font-size:12px;margin-right:3px"></i>Back</button><div class="psteps"><div class="ps done"></div><div class="ps done"></div><div class="ps active"></div><div class="ps"></div></div><button class="btn btn-p" onclick="goStep(4)">Next — Review <i class="ti ti-arrow-right" style="font-size:12px;margin-left:3px"></i></button></div>
+        </div>
+        <!-- STEP 4 -->
+        <div class="step-card" id="sc4">
+          <div class="sc-hdr"><div><div class="sc-title">Review &amp; submit</div><div class="sc-desc">Final check before your campaign goes to admin review.</div></div><span class="sc-badge">Step 4 of 4</span></div>
+          <div class="sc-body">
+            <div class="review-box" id="review-summary"></div>
+            <div style="padding:10px 13px;background:var(--a2);border-radius:8px;font-size:12px;color:var(--ac);display:flex;gap:8px;font-weight:500"><i class="ti ti-info-circle" style="font-size:14px;flex-shrink:0;margin-top:1px"></i>Once submitted your campaign enters the admin review queue. You'll be notified when it goes live — typically within 48 hours.</div>
+            <p style="font-size:11px;color:var(--dim);text-align:center;line-height:1.6;font-weight:300">By submitting you agree to the Computefund campaign guidelines and terms.</p>
+          </div>
+          <div class="sc-footer"><button class="btn btn-g" onclick="goStep(3)"><i class="ti ti-arrow-left" style="font-size:12px;margin-right:3px"></i>Back</button><div class="psteps"><div class="ps done"></div><div class="ps done"></div><div class="ps done"></div><div class="ps active"></div></div><button class="btn btn-p" onclick="submitCamp()"><i class="ti ti-send" style="font-size:12px;margin-right:4px"></i>Submit for review</button></div>
+        </div>
+        <!-- SUBMITTED -->
+        <div class="step-card" id="sc-done">
+          <div class="sc-body" style="text-align:center;padding:44px 24px">
+            <div style="width:58px;height:58px;border-radius:50%;background:var(--p3);border:2px solid var(--p);display:flex;align-items:center;justify-content:center;margin:0 auto 14px"><i class="ti ti-circle-check" style="font-size:27px;color:var(--p)"></i></div>
+            <div style="font-family:var(--ff);font-size:17px;font-weight:800;color:var(--text);margin-bottom:7px">Campaign submitted!</div>
+            <div style="font-size:13px;color:var(--muted);line-height:1.7;max-width:330px;margin:0 auto 22px;font-weight:300" id="done-msg">Your campaign is in the admin review queue. You'll be notified when it goes live — typically within 48 hours.</div>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn btn-p" onclick="go('dashboard')">Go to dashboard</button><button class="btn btn-g" onclick="go('admin')">See admin queue</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="view" id="v-admin">
+    <div class="admin-wrap">
+      <div class="dbside">
+        <div class="db-ci"><div class="db-cn">Admin console</div><span class="admin-tag"><i class="ti ti-shield-check" style="font-size:10px"></i>Super admin</span></div>
+        <div class="dbnav"><div class="dbnl">Review queue</div><div class="dbni on"><i class="ti ti-list-check"></i>All campaigns <span style="margin-left:auto;background:var(--a2);color:var(--ac);font-size:9px;padding:1px 5px;border-radius:6px;font-weight:700">3</span></div><div class="dbni"><i class="ti ti-clock"></i>Pending</div><div class="dbni"><i class="ti ti-circle-check"></i>Approved</div><div class="dbni"><i class="ti ti-circle-x"></i>Rejected</div></div>
+        <div class="dbnav"><div class="dbnl">Platform</div><div class="dbni"><i class="ti ti-users"></i>Users</div><div class="dbni"><i class="ti ti-cpu"></i>Compute pool</div><div class="dbni"><i class="ti ti-chart-bar"></i>Analytics</div></div>
+      </div>
+      <div class="admin-main">
+        <div style="display:flex;align-items:center;justify-content:space-between"><div><div class="dbtitle">Campaign review queue</div><div class="dbsub">3 campaigns awaiting review</div></div><button class="btn btn-g btn-sm"><i class="ti ti-filter" style="font-size:11px;margin-right:3px"></i>Filter</button></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Campaign</th><th>Founder</th><th>Goal</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td>NeuroCrop AI</td><td>Kwame Asante</td><td>$4,800</td><td><span class="sbadge sb-r" id="badge-nc"><i class="ti ti-clock" style="font-size:10px"></i> Pending</span></td><td><button class="btn-success" onclick="openReview('NeuroCrop AI','Kwame Asante','nc')">Review</button></td></tr>
+              <tr><td>MedVision AI</td><td>Sophia Banda</td><td>$7,680</td><td><span class="sbadge sb-l"><span style="width:4px;height:4px;border-radius:50%;background:var(--p);display:inline-block"></span> Live</span></td><td><button class="btn-success" onclick="go('campaign')">View</button></td></tr>
+              <tr><td>SahelSense</td><td>Amara Fofana</td><td>$8,000</td><td><span class="sbadge sb-r" id="badge-ss"><i class="ti ti-clock" style="font-size:10px"></i> Pending</span></td><td><button class="btn-success" onclick="openReview('SahelSense','Amara Fofana','ss')">Review</button></td></tr>
+              <tr><td>WasteSort AI</td><td>Ifeoma Eze</td><td>$3,200</td><td><span class="sbadge sb-x"><i class="ti ti-x" style="font-size:10px"></i> Rejected</span></td><td><button class="btn btn-g btn-sm">Details</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="review-panel" class="rp" style="display:none">
+          <div class="rp-hdr"><span class="rp-title" id="rp-name">Reviewing...</span><span class="sbadge sb-r" id="rp-badge"><i class="ti ti-clock" style="font-size:10px"></i> Pending</span></div>
+          <div class="rp-body">
+            <div><div style="margin-bottom:9px"><div class="rf-label">Founder</div><div class="rf-val" id="rp-founder">—</div></div><div style="margin-bottom:9px"><div class="rf-label">Compute request</div><div class="rf-val">300 H100 GPU-hours</div></div><div style="margin-bottom:9px"><div class="rf-label">Goal</div><div class="rf-val">$4,800</div></div><div><div class="rf-label">Pitch summary</div><div class="rf-val m">AI model to classify crop disease from drone imagery for 50,000 smallholder farmers in Ghana and Cote d'Ivoire.</div></div></div>
+            <div><div class="rf-label" style="margin-bottom:7px">Readiness score</div><div class="score-box"><div class="score-row"><span class="score-label">Pitch clarity</span><div class="score-bar"><div class="score-fill" style="width:85%"></div></div><span class="score-val">85</span></div><div class="score-row"><span class="score-label">Compute justification</span><div class="score-bar"><div class="score-fill" style="width:72%"></div></div><span class="score-val">72</span></div><div class="score-row"><span class="score-label">Outcome specificity</span><div class="score-bar"><div class="score-fill" style="width:90%"></div></div><span class="score-val">90</span></div><div class="score-row"><span class="score-label">Community viability</span><div class="score-bar"><div class="score-fill" style="width:65%"></div></div><span class="score-val">65</span></div></div><textarea class="ta-field" rows="3" placeholder="Review notes for the founder (optional)..."></textarea></div>
+          </div>
+          <div class="rp-actions"><button class="btn-success" id="approve-btn" onclick="doApprove()"><i class="ti ti-circle-check" style="font-size:13px;margin-right:4px"></i>Approve &amp; go live</button><button class="btn-danger" id="reject-btn" onclick="doReject()"><i class="ti ti-circle-x" style="font-size:13px;margin-right:4px"></i>Reject</button><button class="btn btn-g btn-sm" style="margin-left:auto">Request changes</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-wrap" id="modal">
+    <div class="modal">
+      <div class="mhdr"><span class="mtitle">Back MedVision AI</span><button class="mclose" onclick="closeModal()"><i class="ti ti-x"></i></button></div>
+      <div id="ms1">
+        <div class="mbody">
+          <div class="step-ind"><div class="step-dot active">1</div><div class="step-line"></div><div class="step-dot pending">2</div><div class="step-line"></div><div class="step-dot pending">3</div></div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:10px;font-weight:300">Choose a tier or enter a custom amount</div>
+          <div class="tier-opts">
+            <div class="topt" onclick="pickTier(this,'25','Supporter')"><div><div class="ton">Supporter</div><div class="tod">Name in model card</div></div><div class="tav">$25</div></div>
+            <div class="topt sel" onclick="pickTier(this,'100','Believer')"><div><div class="ton">Believer <span style="font-size:10px;color:var(--p);font-weight:700">Popular</span></div><div class="tod">Early API access + credits</div></div><div class="tav">$100</div></div>
+            <div class="topt" onclick="pickTier(this,'500','Champion')"><div><div class="ton">Champion</div><div class="tod">Co-investigator credit + all</div></div><div class="tav">$500</div></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:5px;font-weight:300">Or enter a custom amount</div>
+          <input class="cinput" type="number" id="amt-input" value="100" min="5" oninput="updateGpu()">
+          <div class="gpu-note" id="gpu-note"><i class="ti ti-cpu"></i><span>Your <strong style="color:var(--p)">$100</strong> funds <strong style="color:var(--p)">6.25 H100 GPU-hours</strong> directly to MedVision AI.</span></div>
+        </div>
+        <div class="mfooter"><button class="paybtn" onclick="mStep(2)"><i class="ti ti-arrow-right" style="font-size:13px;margin-right:4px"></i>Continue to payment</button></div>
+      </div>
+      <div id="ms2" style="display:none">
+        <div class="mbody">
+          <div class="step-ind"><div class="step-dot done"><i class="ti ti-check" style="font-size:10px"></i></div><div class="step-line done"></div><div class="step-dot active">2</div><div class="step-line"></div><div class="step-dot pending">3</div></div>
+          <div class="order-summary">
+            <div class="os-row"><span class="os-label">Campaign</span><span>MedVision AI</span></div>
+            <div class="os-row"><span class="os-label">Tier</span><span id="os-tier">Believer</span></div>
+            <div class="os-row"><span class="os-label">GPU-hours</span><span id="os-gpu">6.25 hrs</span></div>
+            <div class="os-row total"><span class="os-label">Total</span><span id="os-total">$100.00</span></div>
+          </div>
+          <div class="pf-label">Email address</div><input class="pf-input" type="email" placeholder="you@example.com">
+          <div class="pf-label">Card number</div>
+          <div class="card-row"><input type="text" placeholder="1234 5678 9012 3456" maxlength="19"><span class="chip">VISA</span><span class="chip">MC</span></div>
+          <div class="pf-row"><div><div class="pf-label">Expiry</div><input class="pf-input" type="text" placeholder="MM / YY"></div><div><div class="pf-label">CVC</div><input class="pf-input" type="text" placeholder="123"></div></div>
+          <div class="pf-label">Name on card</div><input class="pf-input" type="text" placeholder="Full name">
+        </div>
+        <div class="mfooter"><button class="paybtn" onclick="mStep(3)"><i class="ti ti-lock" style="font-size:13px;margin-right:4px"></i>Pay <span id="pay-amt">$100.00</span></button><div class="secure"><i class="ti ti-shield-check" style="font-size:11px"></i>Secured by Stripe &middot; Funds go directly to compute</div></div>
+      </div>
+      <div id="ms3" style="display:none">
+        <div class="mbody" style="text-align:center;padding:26px 20px">
+          <div style="width:54px;height:54px;border-radius:50%;background:var(--p3);border:2px solid var(--p);display:flex;align-items:center;justify-content:center;margin:0 auto 13px"><i class="ti ti-circle-check" style="font-size:25px;color:var(--p)"></i></div>
+          <div style="font-family:var(--ff);font-size:16px;font-weight:800;color:var(--text);margin-bottom:6px">Payment confirmed!</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:16px;font-weight:300">Your contribution of <strong style="color:var(--p)" id="conf-amt">$100</strong> has been processed. <strong style="color:var(--p)" id="conf-gpu">6.25 GPU-hours</strong> added to MedVision AI's compute pool.</div>
+          <button class="btn btn-p" onclick="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var selAmt=100,selTier='Believer',gpuRate=16,gpuType='H100 SXM5',selCat=null,selDur=30,curReviewTarget=null;
+function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');['home','campaign','dashboard','wizard','admin'].forEach(id=>{var el=document.getElementById('nl-'+id);if(el)el.classList.toggle('on',id===v)});}
+function openModal(){document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open');mStep(1,true)}
+function pickTier(el,amt,name){document.querySelectorAll('.topt').forEach(t=>t.classList.remove('sel'));el.classList.add('sel');selAmt=parseInt(amt);selTier=name;document.getElementById('amt-input').value=amt;updateGpu();}
+function updateGpu(){var v=parseFloat(document.getElementById('amt-input').value)||0;selAmt=v;var hrs=(v/16).toFixed(2);document.getElementById('gpu-note').innerHTML='<i class="ti ti-cpu"></i><span>Your <strong style="color:var(--p)">$'+v+'</strong> funds <strong style="color:var(--p)">'+hrs+' H100 GPU-hours</strong> directly to MedVision AI.</span>';}
+function mStep(s,reset){if(reset)s=1;[1,2,3].forEach(i=>document.getElementById('ms'+i).style.display=i===s?'block':'none');if(s===2){var hrs=(selAmt/16).toFixed(2);document.getElementById('os-tier').textContent=selTier;document.getElementById('os-gpu').textContent=hrs+' hrs';document.getElementById('os-total').textContent='$'+selAmt.toFixed(2);document.getElementById('pay-amt').textContent='$'+selAmt.toFixed(2);}if(s===3){var hrs=(selAmt/16).toFixed(2);document.getElementById('conf-amt').textContent='$'+selAmt;document.getElementById('conf-gpu').textContent=hrs+' H100 GPU-hours';}}
+function goStep(s){if(s===2&&!validateS1())return;['sc1','sc2','sc3','sc4','sc-done'].forEach(id=>document.getElementById(id).classList.remove('on'));document.getElementById(s==='done'?'sc-done':'sc'+s).classList.add('on');updateWzSide(s);if(s===4)buildSummary();var tips={1:'Strong pitches are specific about outcomes and timelines.',2:'Break compute into workload phases — it builds trust with reviewers.',3:'3 tiers is the sweet spot — more can overwhelm backers.',4:'Double-check your compute justification — admins read it carefully.'};if(tips[s])document.getElementById('tip-text').textContent=tips[s];}
+function updateWzSide(s){for(var i=1;i<=4;i++){var num=document.getElementById('wsn'+i);var lbl=document.getElementById('wsl'+i);var sub=document.getElementById('wss'+i);if(!num)continue;if(i<s){num.className='ws-num done';num.innerHTML='<i class="ti ti-check" style="font-size:10px"></i>';if(lbl)lbl.className='ws-label done';if(sub)sub.className='ws-sub2';}else if(i===s){num.className='ws-num active';num.textContent=i;if(lbl)lbl.className='ws-label active';if(sub)sub.className='ws-sub2 active';}else{num.className='ws-num pend';num.textContent=i;if(lbl)lbl.className='ws-label';if(sub)sub.className='ws-sub2';}}}
+function validateS1(){var ok=true;var nm=document.getElementById('f-name').value.trim();if(!nm){document.getElementById('f-name').classList.add('err');document.getElementById('err-name').classList.add('show');ok=false;}if(!selCat){document.getElementById('err-cat').classList.add('show');ok=false;}return ok;}
+function vName(){var v=document.getElementById('f-name').value.trim();document.getElementById('f-name').classList.toggle('err',!v);document.getElementById('err-name').classList.toggle('show',!v);}
+function cc(id,outId,max){document.getElementById(outId).textContent=document.getElementById(id).value.length;}
+function pickCat(el,cat){document.querySelectorAll('.cat-opt').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');selCat=cat;document.getElementById('err-cat').classList.remove('show');}
+function pickDur(el,d){document.querySelectorAll('.dur-opt').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');selDur=d;}
+function pickGpu(el,type,rate){document.querySelectorAll('.gpu-opt').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');gpuRate=rate;gpuType=type;document.getElementById('rate-disp').textContent='$'+rate+'/hr';document.getElementById('gpu-type-disp').textContent=type;updateCalc();}
+function updateCalc(){var hrs=parseInt(document.getElementById('hrs-slider').value);var gpus=parseInt(document.getElementById('gpu-count').value);document.getElementById('hrs-val').textContent=hrs+' hrs';document.getElementById('gpu-count-val').textContent=gpus+' GPU'+(gpus>1?'s':'');var wallDays=(hrs/gpus/24).toFixed(1);var cost=Math.round(hrs*gpuRate);document.getElementById('gs-hrs').textContent=hrs+' hrs';document.getElementById('gs-days').textContent=wallDays+' days';document.getElementById('gs-cost').textContent='$'+cost.toLocaleString();var banner=document.getElementById('calc-banner');var msg=document.getElementById('calc-msg');if(cost>50000){banner.className='vbanner vb-warn';banner.style.display='flex';msg.textContent='Large goals are harder to hit — consider splitting into phases.';}else if(hrs>=50){banner.className='vbanner vb-ok';banner.style.display='flex';msg.textContent='Compute goal looks reasonable for your workload.';}else{banner.style.display='none';}}
+function fakeUpload(el){el.innerHTML='<i class="ti ti-photo-check" style="color:var(--p);font-size:20px;display:block;margin-bottom:5px"></i><span style="color:var(--p);font-weight:600">cover-image.jpg uploaded</span><div style="font-size:10px;color:var(--muted);margin-top:3px">Click to replace</div>';el.style.borderStyle='solid';el.style.borderColor='var(--p)';}
+function addTier(){var b=document.getElementById('tier-builder');var n=b.querySelectorAll('.tb-tier').length+1;var d=document.createElement('div');d.className='tb-tier';d.innerHTML='<div class="tb-hdr"><span class="tb-name">Tier '+n+'</span><button class="tb-del" onclick="this.closest(\'.tb-tier\').remove()"><i class="ti ti-trash" style="font-size:13px"></i></button></div><div class="tb-row"><div class="tb-field"><label>Tier name</label><input type="text" placeholder="e.g. Patron"></div><div class="tb-field"><label>Min pledge</label><input type="text" placeholder="e.g. $250"></div></div><div class="tb-field" style="margin-top:8px"><label>What backers receive</label><input type="text" placeholder="Describe the reward"></div>';b.appendChild(d);}
+function buildSummary(){var name=document.getElementById('f-name').value||'—';var hrs=document.getElementById('hrs-slider').value;var cost=Math.round(parseInt(hrs)*gpuRate);var rows=[['Campaign name',name],['Category',selCat||'—'],['GPU type',gpuType],['Compute requested',hrs+' hrs'],['Funding goal','$'+cost.toLocaleString()],['Duration',selDur+' days'],['Support tiers','3 tiers']];var html='<div class="rb-title"><i class="ti ti-clipboard-check" style="font-size:14px"></i>Campaign summary</div>';rows.forEach(r=>html+='<div class="rb-row"><span class="rb-label">'+r[0]+'</span><span class="rb-val">'+r[1]+'</span></div>');document.getElementById('review-summary').innerHTML=html;}
+function submitCamp(){goStep('done');var n=document.getElementById('f-name').value||'your campaign';document.getElementById('done-msg').textContent='"'+n+'" is now in the admin review queue. You will be notified when it goes live — typically within 48 hours.';}
+var curRT=null;
+function openReview(name,founder,id){curRT=id;document.getElementById('rp-name').textContent='Reviewing: '+name;document.getElementById('rp-founder').textContent=founder;document.getElementById('rp-badge').innerHTML='<i class="ti ti-clock" style="font-size:10px"></i> Pending review';document.getElementById('rp-badge').className='sbadge sb-r';document.getElementById('review-panel').style.display='block';document.getElementById('approve-btn').disabled=false;document.getElementById('reject-btn').disabled=false;document.getElementById('review-panel').scrollIntoView({behavior:'smooth',block:'nearest'});}
+function doApprove(){if(!curRT)return;var b=document.getElementById('badge-'+curRT);if(b){b.className='sbadge sb-l';b.innerHTML='<span style="width:4px;height:4px;border-radius:50%;background:var(--p);display:inline-block"></span> Live';}document.getElementById('rp-badge').className='sbadge sb-l';document.getElementById('rp-badge').innerHTML='<span style="width:4px;height:4px;border-radius:50%;background:var(--p);display:inline-block"></span> Approved';document.getElementById('approve-btn').disabled=true;}
+function doReject(){if(!curRT)return;var b=document.getElementById('badge-'+curRT);if(b){b.className='sbadge sb-x';b.innerHTML='<i class="ti ti-x" style="font-size:10px"></i> Rejected';}document.getElementById('rp-badge').className='sbadge sb-x';document.getElementById('rp-badge').innerHTML='<i class="ti ti-x" style="font-size:10px"></i> Rejected';document.getElementById('reject-btn').disabled=true;}
+window.addEventListener('load',function(){
+  var mc=document.getElementById('mc');
+  if(mc&&window.Chart)new Chart(mc,{type:'line',data:{labels:['','','','','','',''],datasets:[{data:[820,1240,1800,2650,3410,4520,5216],borderColor:getComputedStyle(document.documentElement).getPropertyValue('--p').trim(),borderWidth:2,pointRadius:0,fill:true,backgroundColor:'rgba(128,128,128,0.06)',tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}});
+  var db=document.getElementById('dbc');
+  var pc=getComputedStyle(document.documentElement).getPropertyValue('--p').trim();
+  if(db&&window.Chart)new Chart(db,{type:'bar',data:{labels:['May 3','May 7','May 11','May 15','May 19','May 23','May 26'],datasets:[{data:[820,420,560,850,760,1110,696],backgroundColor:'rgba(128,128,128,0.1)',borderColor:pc,borderWidth:1,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.parsed.y.toLocaleString()}}},scales:{x:{grid:{display:false},ticks:{font:{size:9},color:getComputedStyle(document.documentElement).getPropertyValue('--muted').trim()}},y:{display:false}}}});
+  updateCalc();
+});
+</script>
+</body>
+</html>
